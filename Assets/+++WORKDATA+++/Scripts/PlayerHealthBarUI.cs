@@ -5,7 +5,7 @@ public class PlayerHealthBarUI : MonoBehaviour
 {
     [Header("Referenzen")]
     public PlayerHealth playerHealth;
-    public Image fillImage;   // Image-Type: Filled
+    public Image fillImage;   
 
     private void Update()
     {

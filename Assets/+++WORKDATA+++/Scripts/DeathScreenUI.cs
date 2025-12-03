@@ -4,13 +4,13 @@ using UnityEngine.SceneManagement;
 public class DeathScreenUI : MonoBehaviour
 {
     [Header("UI Root")]
-    public GameObject deathScreenRoot;   // Canvas/Panel, das ein- und ausgeschaltet wird
+    public GameObject deathScreenRoot;   
 
     private bool isShown = false;
 
     private void Awake()
     {
-        // Death Screen beim Start verstecken
+       
         if (deathScreenRoot != null)
             deathScreenRoot.SetActive(false);
     }
@@ -20,7 +20,7 @@ public class DeathScreenUI : MonoBehaviour
         if (deathScreenRoot != null)
             deathScreenRoot.SetActive(true);
 
-        Time.timeScale = 0f;  // Spiel pausieren
+        Time.timeScale = 0f;  
         isShown = true;
     }
 
@@ -28,18 +28,18 @@ public class DeathScreenUI : MonoBehaviour
     {
         if (!isShown) return;
 
-        Time.timeScale = 1f;  // Zeit wieder normal
+        Time.timeScale = 1f;  
         Scene current = SceneManager.GetActiveScene();
         SceneManager.LoadScene(current.buildIndex);
     }
 
     public void OnQuitButton()
     {
-        // In einem Build beendet das das Spiel
+        
         Application.Quit();
 
 #if UNITY_EDITOR
-        // Im Editor Spielmodus stoppen
+        
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }

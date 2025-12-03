@@ -7,11 +7,11 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float currentHealth;
 
     [Header("Death Settings")]
-    public DeathScreenUI deathScreen;    // optional, kann leer bleiben
+    public DeathScreenUI deathScreen;    
     public GameObject deathEffect;
     public bool destroyOnDeath = false;
 
-    // Für UI
+    
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
 

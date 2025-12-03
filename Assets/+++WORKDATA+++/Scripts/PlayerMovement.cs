@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movementInput;
     private bool isGrounded;
 
-    // Original-Skalierung merken (damit Flip nicht die Größe ändert)
+    
     private Vector3 originalScale;
 
     private void Awake()
@@ -23,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
 
-        // Für flüssigere Bewegung im Game-View
+       
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         originalScale = transform.localScale;
@@ -31,13 +31,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        // Nur Input hier holen – KEINE Physik!
+        
         float moveX = Input.GetAxisRaw("Horizontal");
         movementInput = new Vector2(moveX, 0f);
 
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
-            // Sprung: erst Y-Geschwindigkeit nullen, dann Impuls
+            
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
@@ -45,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Boden-Check im Physik-Takt
+        
         if (groundCheck != null)
         {
             isGrounded = Physics2D.OverlapCircle(
@@ -55,22 +55,22 @@ public class PlayerMovement : MonoBehaviour
             );
         }
 
-        // Physikalische Bewegung
+       
         rb.linearVelocity = new Vector2(movementInput.x * moveSpeed, rb.linearVelocity.y);
 
-        // Flip an die aktuelle Physik-Geschwindigkeit koppeln
+        
         HandleFlip(rb.linearVelocity.x);
     }
 
     private void HandleFlip(float velocityX)
     {
-        // Wenn fast 0 → nicht flippen (kein Flackern beim Stehen)
+       
         if (Mathf.Abs(velocityX) < 0.01f)
             return;
 
-        float dir = Mathf.Sign(velocityX); // -1 links, 1 rechts
+        float dir = Mathf.Sign(velocityX); 
 
-        // Nur das Vorzeichen der X-Skala ändern, Y/Z bleiben gleich
+        
         transform.localScale = new Vector3(
             Mathf.Abs(originalScale.x) * dir,
             originalScale.y,

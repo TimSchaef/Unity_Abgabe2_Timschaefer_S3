@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemyContactDamage : MonoBehaviour
 {
     public float contactDamage = 10f;
-    public float damageInterval = 0.5f; // Zeit zwischen Treffern
+    public float damageInterval = 0.5f; 
 
     private float lastDamageTime = 0f;
 

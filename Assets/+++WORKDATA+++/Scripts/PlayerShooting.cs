@@ -11,8 +11,8 @@ public class PlayerShooting : MonoBehaviour
     public float shootCooldown = 0.5f;
 
     [Header("Transforms")]
-    public Transform firePoint;        // Mündung
-    public Transform rotationCenter;   // Drehpunkt (z.B. Waffe / Hand)
+    public Transform firePoint;        
+    public Transform rotationCenter;   
     public LayerMask whatToHit;
 
     [Header("Effekte")]
@@ -24,7 +24,7 @@ public class PlayerShooting : MonoBehaviour
     private Camera mainCam;
     private float cooldownTimer = 0f;
 
-    // Wert für UI (0 = gerade geschossen, 1 = bereit)
+    
     public float CooldownNormalized
     {
         get
@@ -46,7 +46,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void Update()
     {
-        // Cooldown runterzählen
+        
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.deltaTime;
@@ -55,10 +55,9 @@ public class PlayerShooting : MonoBehaviour
 
         RotateFirePointToMouse();
     }
-
-    // ---------- INPUT-Callbacks ----------
-
-    // Für PlayerInput → Behavior = "Invoke Unity Events"
+    
+    
+    
     public void OnFire(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -67,7 +66,7 @@ public class PlayerShooting : MonoBehaviour
         }
     }
 
-    // Für PlayerInput → Behavior = "Send Messages"
+    
     public void OnFire(InputValue value)
     {
         if (value.isPressed)
@@ -80,7 +79,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void TryShoot()
     {
-        // Wenn Cooldown noch läuft → nicht schießen
+        
         if (cooldownTimer > 0f)
             return;
 
@@ -118,7 +117,7 @@ public class PlayerShooting : MonoBehaviour
     {
         if (firePoint == null) return;
 
-        // Mündungsfeuer
+        
         if (muzzleFlashPrefab != null)
         {
             GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);

@@ -14,7 +14,7 @@ public class EnemyMovement : MonoBehaviour
     private float currentDirection = 0f;
     private bool isWaiting = false;
 
-    // Original-Skalierung merken
+   
     private Vector3 originalScale;
 
     private void Awake()
@@ -84,7 +84,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void UpdateFlip()
     {
-        // rechts schauen
+        
         if (currentDirection > 0.1f)
         {
             transform.localScale = new Vector3(
@@ -93,7 +93,7 @@ public class EnemyMovement : MonoBehaviour
                 originalScale.z
             );
         }
-        // links schauen
+       
         else if (currentDirection < -0.1f)
         {
             transform.localScale = new Vector3(

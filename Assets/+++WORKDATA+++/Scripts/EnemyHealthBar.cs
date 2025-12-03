@@ -3,8 +3,8 @@ using UnityEngine;
 public class EnemyHealthBar : MonoBehaviour
 {
     [Header("Referenzen")]
-    public EnemyHealth enemyHealth;   // wird automatisch gesucht, wenn leer
-    public Transform barFill;         // das „grüne“ Füll-Objekt
+    public EnemyHealth enemyHealth;   
+    public Transform barFill;
 
     private Vector3 originalScale;
 
